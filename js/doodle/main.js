@@ -18,10 +18,6 @@ mergeI18n({
   },
 });
 
-/* 占位常量（与 board.js 的 DoodleBoard 同值；工具状态以 DoodleBoard 为准） */
-const DOODLE_PALETTE = ['#E63946', '#F77F00', '#FFC300', '#4CAF50', '#2196F3', '#9C27B0', '#795548', '#FF80AB'];
-const DOODLE_SIZES = [4, 10, 18];
-const DOODLE_STAMPS = ['🐱', '🚗', '⭐', '🎈', '🌸', '⚽', '🍩', '🦋'];
 const DOODLE_SIZE_GLYPHS = ['▁', '▃', '▅'];
 
 Pages.doodle = {
@@ -39,11 +35,11 @@ Pages.doodle = {
         </div>
         <div class="doodle-toolbar">
           <div class="doodle-row doodle-colors">
-            ${DOODLE_PALETTE.map(c =>
+            ${DoodleBoard.PALETTE.map(c =>
               `<button class="doodle-swatch" data-color="${c}" style="background:${c}"></button>`).join('')}
           </div>
           <div class="doodle-row doodle-tools">
-            ${DOODLE_SIZES.map((s, i) =>
+            ${DoodleBoard.SIZES.map((s, i) =>
               `<button class="tool-btn doodle-size" data-size="${s}">${DOODLE_SIZE_GLYPHS[i]}</button>`).join('')}
             <button class="tool-btn" data-tool="rainbow">🌈 ${App.t('rainbow')}</button>
             <button class="tool-btn" data-tool="eraser">🧽 ${App.t('eraser')}</button>
@@ -52,7 +48,7 @@ Pages.doodle = {
             <button class="tool-btn primary" id="doodle-save">💾 ${App.t('save')}</button>
           </div>
           <div class="doodle-row doodle-stamps">
-            ${DOODLE_STAMPS.map(e =>
+            ${DoodleBoard.STAMPS.map(e =>
               `<button class="tool-btn doodle-stamp" data-stamp="${e}" title="${App.t('stampHint')}">${e}</button>`).join('')}
           </div>
         </div>
@@ -63,6 +59,7 @@ Pages.doodle = {
             <button id="doodle-confirm-no" class="tool-btn">${App.t('cancel')}</button>
           </div>
         </div>
+        <div id="doodle-toast" class="doodle-toast hidden"></div>
       </div>`;
 
     this._wire(el);
@@ -75,6 +72,7 @@ Pages.doodle = {
     const swatches = [...el.querySelectorAll('.doodle-swatch')];
     const sizeBtns = [...el.querySelectorAll('.doodle-size')];
     const toolBtns = [...el.querySelectorAll('[data-tool]')];
+    const stampBtns = [...el.querySelectorAll('.doodle-stamp')];
     const sync = () => {
       swatches.forEach(b =>
         b.classList.toggle('active', board.tool === 'pen' && b.dataset.color === board.color));
@@ -82,6 +80,8 @@ Pages.doodle = {
         b.classList.toggle('active', Number(b.dataset.size) === board.size));
       toolBtns.forEach(b =>
         b.classList.toggle('active', b.dataset.tool === board.tool));
+      stampBtns.forEach(b =>
+        b.classList.toggle('active', board.tool === 'stamp' && b.dataset.stamp === board.stamp));
     };
 
     swatches.forEach(b => b.addEventListener('click', () => {
@@ -97,6 +97,11 @@ Pages.doodle = {
       board.setTool(b.dataset.tool);
       sync();
     }));
+    stampBtns.forEach(b => b.addEventListener('click', () => {
+      board.setStamp(b.dataset.stamp);
+      board.setTool('stamp');
+      sync();
+    }));
     el.querySelector('#doodle-undo').addEventListener('click', () => board.undo());
 
     const box = el.querySelector('#doodle-confirm');
@@ -107,10 +112,30 @@ Pages.doodle = {
       box.classList.add('hidden');
     });
 
+    el.querySelector('#doodle-save').addEventListener('click', () => {
+      const canvas = el.querySelector('#doodle-canvas');
+      canvas.toBlob(blob => {
+        if (!blob) { this._toast(App.t('saveFailed')); return; }
+        DoodleStore.add(blob, canvas.clientWidth, canvas.clientHeight)
+          .then(() => this._toast(App.t('savedToast')))
+          .catch(() => this._toast(App.t('saveFailed')));
+      }, 'image/png');
+    });
+
     sync();
   },
 
+  _toast(msg) {
+    const t = document.getElementById('doodle-toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.remove('hidden');
+    clearTimeout(this._toastTimer);
+    this._toastTimer = setTimeout(() => t.classList.add('hidden'), 1500);
+  },
+
   destroy() {
+    clearTimeout(this._toastTimer);
     DoodleBoard.detach();
   },
 };

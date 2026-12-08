@@ -5,10 +5,12 @@ const DoodleBoard = {
   PAPER: '#FAF3E0',
   PALETTE: ['#E63946', '#F77F00', '#FFC300', '#4CAF50', '#2196F3', '#9C27B0', '#795548', '#FF80AB'],
   SIZES: [4, 10, 18],
+  STAMPS: ['🐱', '🚗', '⭐', '🎈', '🌸', '⚽', '🍩', '🦋'],
   ops: [],
-  tool: 'pen',          // 'pen' | 'eraser'（Task 4 扩展 rainbow/stamp）
+  tool: 'pen',          // 'pen' | 'eraser' | 'rainbow' | 'stamp'
   color: '#E63946',
   size: 10,
+  stamp: '🐱',          // 当前选中的印章（默认第一个）
 
   _canvas: null,
   _ctx: null,
@@ -69,11 +71,19 @@ const DoodleBoard = {
 
   _down(e) {
     if (!e.isPrimary) return;
-    if (this.tool !== 'pen' && this.tool !== 'eraser') return;
     e.preventDefault();
+    if (this.tool === 'stamp') {
+      // 印章：点按即盖，不进拖拽
+      const [x, y] = this._pos(e);
+      this.addStamp(this.stamp || this.STAMPS[0], x, y);
+      return;
+    }
+    if (this.tool !== 'pen' && this.tool !== 'eraser' && this.tool !== 'rainbow') return;
     try { this._canvas.setPointerCapture(e.pointerId); } catch { /* 合成事件/边界指针会抛 */ }
     const [x, y] = this._pos(e);
-    this._cur = { tool: this.tool, color: this.color, size: this.size, points: [[x, y]] };
+    this._cur = this.tool === 'rainbow'
+      ? { tool: 'rainbow', hue0: Math.floor(Math.random() * 360), size: this.size, points: [[x, y]] }
+      : { tool: this.tool, color: this.color, size: this.size, points: [[x, y]] };
     this._drawDot(this._cur);   // 点按即点，立即反馈
     this._drawing = true;
   },
@@ -84,7 +94,7 @@ const DoodleBoard = {
     const pts = this._cur.points;
     const last = pts[pts.length - 1];
     if (last[0] === x && last[1] === y) return;
-    this._drawSegment(this._cur, last, [x, y]);
+    this._drawSegment(this._cur, last, [x, y], pts.length - 1);
     pts.push([x, y]);
   },
 
@@ -107,18 +117,22 @@ const DoodleBoard = {
     return op.tool === 'eraser' ? op.size * 3 : op.size;
   },
 
+  _hueFor(op, segIndex) {
+    return `hsl(${(op.hue0 + segIndex * 4) % 360}, 100%, 50%)`;
+  },
+
   _drawDot(op) {
     const ctx = this._ctx;
     const [x, y] = op.points[0];
-    ctx.fillStyle = this._styleFor(op);
+    ctx.fillStyle = op.tool === 'rainbow' ? this._hueFor(op, 0) : this._styleFor(op);
     ctx.beginPath();
     ctx.arc(x, y, this._widthFor(op) / 2, 0, Math.PI * 2);
     ctx.fill();
   },
 
-  _drawSegment(op, a, b) {
+  _drawSegment(op, a, b, segIndex) {
     const ctx = this._ctx;
-    ctx.strokeStyle = this._styleFor(op);
+    ctx.strokeStyle = op.tool === 'rainbow' ? this._hueFor(op, segIndex) : this._styleFor(op);
     ctx.lineWidth = this._widthFor(op);
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
@@ -131,7 +145,21 @@ const DoodleBoard = {
   _drawOpFull(op) {
     this._drawDot(op);
     const pts = op.points;
-    for (let i = 1; i < pts.length; i++) this._drawSegment(op, pts[i - 1], pts[i]);
+    for (let i = 1; i < pts.length; i++) this._drawSegment(op, pts[i - 1], pts[i], i - 1);
+  },
+
+  _drawStamp(op) {
+    const ctx = this._ctx;
+    ctx.font = '80px serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(op.emoji, op.x, op.y);
+  },
+
+  addStamp(emoji, x, y) {
+    const op = { tool: 'stamp', emoji, x, y };
+    this.ops.push(op);
+    this._drawStamp(op);
   },
 
   /* ---------- ops 操作 ---------- */
@@ -149,6 +177,7 @@ const DoodleBoard = {
     fillPaper();
     for (const op of this.ops) {
       if (op.tool === 'clear') { fillPaper(); continue; }
+      if (op.tool === 'stamp') { this._drawStamp(op); continue; }
       this._drawOpFull(op);
     }
   },
@@ -166,4 +195,5 @@ const DoodleBoard = {
   setTool(id) { this.tool = id; },
   setColor(hex) { this.color = hex; },
   setSize(px) { this.size = px; },
+  setStamp(emoji) { this.stamp = emoji; },
 };
