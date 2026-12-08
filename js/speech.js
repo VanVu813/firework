@@ -39,9 +39,9 @@ const Speech = {
     speechSynthesis.speak(u);
   },
 
-  // 读字母名："A"
-  letter(l) {
-    this.speak(l.toUpperCase());
+  // 读字母名：大写 "Big A"、小写 "Small A"，大小写发音不同，小朋友容易懂
+  letter(l, isLower = false) {
+    this.speak(`${isLower ? 'Small' : 'Big'} ${l.toUpperCase()}`);
   },
 
   // 字母 + 发音示范："A says apple"
