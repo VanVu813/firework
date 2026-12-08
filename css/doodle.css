@@ -84,3 +84,38 @@
   line-height: 1;
   padding: 6px 8px;
 }
+
+/* ---------- 激活态 ---------- */
+.doodle-swatch.active {
+  border-color: #ffd93d;
+  transform: scale(1.1);
+}
+
+.doodle-tools .tool-btn.active {
+  outline: 2px solid #ffd93d;
+  outline-offset: 1px;
+}
+
+/* ---------- 清空确认气泡 ---------- */
+.doodle-confirm {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  z-index: 50;
+}
+
+.doodle-confirm .confirm-text {
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.doodle-confirm .confirm-btns {
+  display: flex;
+  gap: 12px;
+}

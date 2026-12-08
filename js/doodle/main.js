@@ -1,6 +1,6 @@
 'use strict';
 
-/* ---------- 涂鸦板：页面与工具栏（Task 2 骨架；绘画引擎 Task 3/4 接线） ---------- */
+/* ---------- 涂鸦板：页面与工具栏 ---------- */
 mergeI18n({
   zh: {
     galleryName: '我的作品', save: '保存', savedToast: '已保存 ⭐', saveFailed: '无法保存',
@@ -18,7 +18,7 @@ mergeI18n({
   },
 });
 
-/* 占位常量（与 Task 3 board.js 的 DoodleBoard 常量同值；接线时以 DoodleBoard 为准） */
+/* 占位常量（与 board.js 的 DoodleBoard 同值；工具状态以 DoodleBoard 为准） */
 const DOODLE_PALETTE = ['#E63946', '#F77F00', '#FFC300', '#4CAF50', '#2196F3', '#9C27B0', '#795548', '#FF80AB'];
 const DOODLE_SIZES = [4, 10, 18];
 const DOODLE_STAMPS = ['🐱', '🚗', '⭐', '🎈', '🌸', '⚽', '🍩', '🦋'];
@@ -56,8 +56,61 @@ Pages.doodle = {
               `<button class="tool-btn doodle-stamp" data-stamp="${e}" title="${App.t('stampHint')}">${e}</button>`).join('')}
           </div>
         </div>
+        <div id="doodle-confirm" class="doodle-confirm hidden">
+          <div class="confirm-text">${App.t('clearConfirm')}</div>
+          <div class="confirm-btns">
+            <button id="doodle-confirm-yes" class="tool-btn primary">${App.t('confirm')}</button>
+            <button id="doodle-confirm-no" class="tool-btn">${App.t('cancel')}</button>
+          </div>
+        </div>
       </div>`;
+
+    this._wire(el);
   },
 
-  destroy() {},
+  _wire(el) {
+    const board = DoodleBoard;
+    board.attach(el.querySelector('#doodle-canvas'));
+
+    const swatches = [...el.querySelectorAll('.doodle-swatch')];
+    const sizeBtns = [...el.querySelectorAll('.doodle-size')];
+    const toolBtns = [...el.querySelectorAll('[data-tool]')];
+    const sync = () => {
+      swatches.forEach(b =>
+        b.classList.toggle('active', board.tool === 'pen' && b.dataset.color === board.color));
+      sizeBtns.forEach(b =>
+        b.classList.toggle('active', Number(b.dataset.size) === board.size));
+      toolBtns.forEach(b =>
+        b.classList.toggle('active', b.dataset.tool === board.tool));
+    };
+
+    swatches.forEach(b => b.addEventListener('click', () => {
+      board.setColor(b.dataset.color);
+      board.setTool('pen');
+      sync();
+    }));
+    sizeBtns.forEach(b => b.addEventListener('click', () => {
+      board.setSize(Number(b.dataset.size));
+      sync();
+    }));
+    toolBtns.forEach(b => b.addEventListener('click', () => {
+      board.setTool(b.dataset.tool);
+      sync();
+    }));
+    el.querySelector('#doodle-undo').addEventListener('click', () => board.undo());
+
+    const box = el.querySelector('#doodle-confirm');
+    el.querySelector('#doodle-clear').addEventListener('click', () => box.classList.remove('hidden'));
+    el.querySelector('#doodle-confirm-no').addEventListener('click', () => box.classList.add('hidden'));
+    el.querySelector('#doodle-confirm-yes').addEventListener('click', () => {
+      board.clear();
+      box.classList.add('hidden');
+    });
+
+    sync();
+  },
+
+  destroy() {
+    DoodleBoard.detach();
+  },
 };
