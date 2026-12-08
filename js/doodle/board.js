@@ -15,6 +15,7 @@ const DoodleBoard = {
   _canvas: null,
   _ctx: null,
   _drawing: false,
+  _pid: null,           // 当前笔画的 pointerId：副指针抬起不得终止主笔画
   _cur: null,
   _hDown: null, _hMove: null, _hUp: null, _hResize: null,
 
@@ -54,6 +55,7 @@ const DoodleBoard = {
     this._canvas = null;
     this._ctx = null;
     this._drawing = false;
+    this._pid = null;
     this._cur = null;
   },
 
@@ -86,6 +88,7 @@ const DoodleBoard = {
       : { tool: this.tool, color: this.color, size: this.size, points: [[x, y]] };
     this._drawDot(this._cur);   // 点按即点，立即反馈
     this._drawing = true;
+    this._pid = e.pointerId;
   },
 
   _move(e) {
@@ -99,8 +102,9 @@ const DoodleBoard = {
   },
 
   _up(e) {
-    if (!this._drawing) return;
+    if (!this._drawing || e.pointerId !== this._pid) return;
     this._drawing = false;
+    this._pid = null;
     if (this._cur) {
       this.ops.push(this._cur);
       this._cur = null;

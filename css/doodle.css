@@ -97,6 +97,11 @@
 }
 
 /* ---------- 清空确认气泡 ---------- */
+/* 画廊的删除确认浮在大图浮层之上（overlay z-55），必须更高层级才可点 */
+#gallery-confirm {
+  z-index: 70;
+}
+
 .doodle-confirm {
   position: fixed;
   inset: 0;

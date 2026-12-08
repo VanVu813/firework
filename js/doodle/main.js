@@ -4,14 +4,14 @@
 mergeI18n({
   zh: {
     galleryName: '我的作品', save: '保存', savedToast: '已保存 ⭐', saveFailed: '无法保存',
-    clear: '清空', clearConfirm: '确定清空画布？', undo: '撤销', eraser: '橡皮',
+    doodleClear: '清空', clearConfirm: '确定清空画布？', undo: '撤销', eraser: '橡皮',
     rainbow: '彩虹', stampHint: '点画布盖章', share: '分享', delete: '删除',
     deleteConfirm: '确定删除这幅作品？', emptyGallery: '还没有作品，快去画一幅吧！',
     goDraw: '去画画', confirm: '确定', cancel: '取消',
   },
   en: {
     galleryName: 'My Art', save: 'Save', savedToast: 'Saved ⭐', saveFailed: "Can't save",
-    clear: 'Clear', clearConfirm: 'Clear the canvas?', undo: 'Undo', eraser: 'Eraser',
+    doodleClear: 'Clear', clearConfirm: 'Clear the canvas?', undo: 'Undo', eraser: 'Eraser',
     rainbow: 'Rainbow', stampHint: 'Tap to stamp', share: 'Share', delete: 'Delete',
     deleteConfirm: 'Delete this artwork?', emptyGallery: 'No art yet — go draw one!',
     goDraw: 'Go draw', confirm: 'OK', cancel: 'Cancel',
@@ -44,7 +44,7 @@ Pages.doodle = {
             <button class="tool-btn" data-tool="rainbow">🌈 ${App.t('rainbow')}</button>
             <button class="tool-btn" data-tool="eraser">🧽 ${App.t('eraser')}</button>
             <button class="tool-btn" id="doodle-undo">↩️ ${App.t('undo')}</button>
-            <button class="tool-btn" id="doodle-clear">🗑️ ${App.t('clear')}</button>
+            <button class="tool-btn" id="doodle-clear">🗑️ ${App.t('doodleClear')}</button>
             <button class="tool-btn primary" id="doodle-save">💾 ${App.t('save')}</button>
           </div>
           <div class="doodle-row doodle-stamps">
