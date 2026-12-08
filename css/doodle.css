@@ -120,6 +120,76 @@
   gap: 12px;
 }
 
+/* ---------- 画廊：缩略图网格 ---------- */
+.doodle-gallery-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+  overflow-y: auto;
+  align-content: start;
+  padding-bottom: 6px;
+}
+
+.doodle-thumb-wrap {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.14);
+  aspect-ratio: 4 / 3;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.doodle-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ---------- 画廊：空状态 ---------- */
+.doodle-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+
+.doodle-empty .empty-text {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 20px;
+  text-align: center;
+}
+
+/* ---------- 画廊：大图浮层 ---------- */
+.doodle-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  z-index: 55;
+  padding: 20px;
+}
+
+.overlay-img {
+  max-width: 100%;
+  max-height: 70vh;
+  object-fit: contain;
+  border-radius: 12px;
+  background: #FAF3E0;
+}
+
+.overlay-btns {
+  display: flex;
+  gap: 12px;
+}
+
 /* ---------- 保存成功/失败 toast ---------- */
 .doodle-toast {
   position: fixed;

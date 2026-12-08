@@ -103,6 +103,7 @@ Pages.doodle = {
       sync();
     }));
     el.querySelector('#doodle-undo').addEventListener('click', () => board.undo());
+    el.querySelector('#doodle-gallery-btn').addEventListener('click', () => Router.go('#/doodle/gallery'));
 
     const box = el.querySelector('#doodle-confirm');
     el.querySelector('#doodle-clear').addEventListener('click', () => box.classList.remove('hidden'));
