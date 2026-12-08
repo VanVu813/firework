@@ -1,9 +1,9 @@
 # 🎆 儿童乐园 Kids Land
 
 一个给小朋友玩的多功能网页应用（iPad 优先，兼容手机/电脑）。
- currently 包含两个应用：放烟花 + 字母学习，后续可持续扩展新模块。
+ currently 包含三个应用：放烟花 + 字母学习 + 涂鸦板，后续可持续扩展新模块。
 
-A multi-module kids web app (iPad-first). Currently includes **Fireworks** and **ABC Land**, designed to grow.
+A multi-module kids web app (iPad-first). Currently includes **Fireworks**, **ABC Land**, and **Doodle Board**, designed to grow.
 
 ## 🏠 首页应用台 Home
 
@@ -29,6 +29,16 @@ Big-icon launcher; learned-letters progress shown on the ABC card.
   guided tracing with tolerance check, and a customizable quiz (pick letters / all / range A–E)
   with three question types and a fireworks celebration reward.
 
+## 🎨 涂鸦板 Doodle Board
+
+- 护眼纸色画布：手指 / Apple Pencil / 鼠标直接画；8 色 + 三档粗细 + 🌈彩虹笔刷 + 🧽橡皮 + ↩️撤销（清空也可撤销）
+- 8 款 emoji 印章点按即盖；当前画作跨页面/切语言保留，只有「清空」才重置
+- 💾 作品存进「我的作品」画廊（本地 IndexedDB，上限 20 幅、自动清理最旧）：缩略图网格、大图回看、删除、📤分享/存照片（iPad 系统分享；电脑浏览器降级为下载 PNG）
+
+- Doodle on an eye-friendly paper-colored canvas: finger / Apple Pencil / mouse; 8 colors, 3 brush sizes, rainbow brush, eraser, undo (clear is undoable too).
+- 8 emoji stamps; the current drawing persists across navigation and language switches.
+- Save artwork to a local gallery (IndexedDB, cap 20, oldest evicted): thumbnail grid, full view, delete, share / save-to-photos (Web Share API with download fallback).
+
 ## 🚀 运行 Run
 
 ```bash
@@ -50,16 +60,22 @@ https://vanvu813.github.io/firework/
 ├── css/
 │   ├── style.css         # 共享样式 + 首页
 │   ├── fireworks.css     # 烟花模块
-│   └── abc.css           # 字母模块
+│   ├── abc.css           # 字母模块
+│   └── doodle.css        # 涂鸦板模块
 └── js/
     ├── core.js           # 路由 / i18n / 本地存档 / 外壳
     ├── speech.js         # Web Speech TTS 发音引擎
     ├── home.js           # 首页启动台
     ├── fireworks/        # 烟花模块
-    └── abc/              # 字母模块
-        ├── data/letters.js  # 26 字母 × 3-4 个单词词库
-        ├── home.js          # 字母墙
-        ├── learn.js         # 学习页
-        ├── trace.js         # 描红跟写
-        └── quiz.js          # 考试页
+    ├── abc/              # 字母模块
+    │   ├── data/letters.js  # 26 字母 × 3-4 个单词词库
+    │   ├── home.js          # 字母墙
+    │   ├── learn.js         # 学习页
+    │   ├── trace.js         # 描红跟写
+    │   └── quiz.js          # 考试页
+    └── doodle/           # 涂鸦板模块
+        ├── store.js         # IndexedDB 作品存储(上限20幅)
+        ├── board.js         # 绘画引擎(op list 跨页面保留)
+        ├── main.js          # 画板页 + 工具栏
+        └── gallery.js       # 我的作品画廊
 ```
