@@ -70,6 +70,8 @@ const Router = {
     { re: /^#\/abc\/learn\/([A-Z])$/, page: 'abcLearn', params: m => [m[1]] },
     { re: /^#\/abc\/trace\/([A-Z])$/, page: 'abcTrace', params: m => [m[1]] },
     { re: /^#\/abc\/quiz$/, page: 'abcQuiz' },
+    { re: /^#\/doodle$/, page: 'doodle' },
+    { re: /^#\/doodle\/gallery$/, page: 'doodleGallery' },
   ],
   start() {
     this.pageEl = document.getElementById('page');

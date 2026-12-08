@@ -4,11 +4,11 @@
 mergeI18n({
   zh: {
     fwName: '放烟花', abcName: '学字母', coming: '即将上线',
-    abcSub: '字母 · 单词 · 描红 · 考试',
+    abcSub: '字母 · 单词 · 描红 · 考试', doodleName: '涂鸦板',
   },
   en: {
     fwName: 'Fireworks', abcName: 'ABC Land', coming: 'Coming soon',
-    abcSub: 'Letters · Words · Tracing · Quiz',
+    abcSub: 'Letters · Words · Tracing · Quiz', doodleName: 'Doodle',
   },
 });
 
@@ -29,7 +29,7 @@ Pages.home = {
                '',
                learned ? `<span class="card-badge">⭐ ${learned}/26</span>` : '')}
         ${card('🔢', App.t('coming'), 'Numbers', '', 'disabled')}
-        ${card('🎨', App.t('coming'), 'Drawing', '', 'disabled')}
+        ${card('🎨', App.t('doodleName'), 'Doodle', '#/doodle')}
         ${card('🎵', App.t('coming'), 'Music', '', 'disabled')}
       </div>`;
     el.querySelectorAll('.app-card[data-go]').forEach(btn => {

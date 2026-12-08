@@ -1,0 +1,63 @@
+'use strict';
+
+/* ---------- 涂鸦板：页面与工具栏（Task 2 骨架；绘画引擎 Task 3/4 接线） ---------- */
+mergeI18n({
+  zh: {
+    galleryName: '我的作品', save: '保存', savedToast: '已保存 ⭐', saveFailed: '无法保存',
+    clear: '清空', clearConfirm: '确定清空画布？', undo: '撤销', eraser: '橡皮',
+    rainbow: '彩虹', stampHint: '点画布盖章', share: '分享', delete: '删除',
+    deleteConfirm: '确定删除这幅作品？', emptyGallery: '还没有作品，快去画一幅吧！',
+    goDraw: '去画画', confirm: '确定', cancel: '取消',
+  },
+  en: {
+    galleryName: 'My Art', save: 'Save', savedToast: 'Saved ⭐', saveFailed: "Can't save",
+    clear: 'Clear', clearConfirm: 'Clear the canvas?', undo: 'Undo', eraser: 'Eraser',
+    rainbow: 'Rainbow', stampHint: 'Tap to stamp', share: 'Share', delete: 'Delete',
+    deleteConfirm: 'Delete this artwork?', emptyGallery: 'No art yet — go draw one!',
+    goDraw: 'Go draw', confirm: 'OK', cancel: 'Cancel',
+  },
+});
+
+/* 占位常量（与 Task 3 board.js 的 DoodleBoard 常量同值；接线时以 DoodleBoard 为准） */
+const DOODLE_PALETTE = ['#E63946', '#F77F00', '#FFC300', '#4CAF50', '#2196F3', '#9C27B0', '#795548', '#FF80AB'];
+const DOODLE_SIZES = [4, 10, 18];
+const DOODLE_STAMPS = ['🐱', '🚗', '⭐', '🎈', '🌸', '⚽', '🍩', '🦋'];
+const DOODLE_SIZE_GLYPHS = ['▁', '▃', '▅'];
+
+Pages.doodle = {
+  render(el) {
+    el.innerHTML = `
+      <div class="doodle-page">
+        <div class="doodle-head">
+          <div class="doodle-title">🎨 ${App.t('doodleName')}</div>
+          <div class="doodle-head-btns">
+            <button id="doodle-gallery-btn" class="tool-btn">🖼️ ${App.t('galleryName')}</button>
+          </div>
+        </div>
+        <div class="doodle-body">
+          <canvas id="doodle-canvas"></canvas>
+        </div>
+        <div class="doodle-toolbar">
+          <div class="doodle-row doodle-colors">
+            ${DOODLE_PALETTE.map(c =>
+              `<button class="doodle-swatch" data-color="${c}" style="background:${c}"></button>`).join('')}
+          </div>
+          <div class="doodle-row doodle-tools">
+            ${DOODLE_SIZES.map((s, i) =>
+              `<button class="tool-btn doodle-size" data-size="${s}">${DOODLE_SIZE_GLYPHS[i]}</button>`).join('')}
+            <button class="tool-btn" data-tool="rainbow">🌈 ${App.t('rainbow')}</button>
+            <button class="tool-btn" data-tool="eraser">🧽 ${App.t('eraser')}</button>
+            <button class="tool-btn" id="doodle-undo">↩️ ${App.t('undo')}</button>
+            <button class="tool-btn" id="doodle-clear">🗑️ ${App.t('clear')}</button>
+            <button class="tool-btn primary" id="doodle-save">💾 ${App.t('save')}</button>
+          </div>
+          <div class="doodle-row doodle-stamps">
+            ${DOODLE_STAMPS.map(e =>
+              `<button class="tool-btn doodle-stamp" data-stamp="${e}" title="${App.t('stampHint')}">${e}</button>`).join('')}
+          </div>
+        </div>
+      </div>`;
+  },
+
+  destroy() {},
+};
