@@ -80,7 +80,7 @@ Pages.abcTrace = {
         this.setup();
       });
     });
-    el.querySelector('#trace-listen').addEventListener('click', () => Speech.letter(this.letter));
+    el.querySelector('#trace-listen').addEventListener('click', () => Speech.letter(this.letter, this.case === 'low'));
     el.querySelector('#trace-clear').addEventListener('click', () => this.reset());
     el.querySelector('#trace-rewrite').addEventListener('click', () => this.reset());
     el.querySelector('#trace-next').addEventListener('click', () => {

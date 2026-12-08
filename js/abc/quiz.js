@@ -151,12 +151,12 @@ Pages.abcQuiz = {
 
     if (q.type === 'listen') {
       prompt = App.t('quizListenQ').replace('{l}', q.letter);
-      speakText = `Where is the letter ${q.letter}?`;
+      speakText = `Where is Big ${q.letter}?`;
       answer = q.letter;
       options = this.shuffle([q.letter, ...this.distractors(q.letter, 3)]);
     } else if (q.type === 'match') {
       prompt = App.t('quizMatchQ').replace('{L}', q.letter);
-      speakText = `Which is the lowercase of ${q.letter}?`;
+      speakText = `Which one is Small ${q.letter}?`;
       answer = q.letter.toLowerCase();
       options = this.shuffle([
         q.letter.toLowerCase(),

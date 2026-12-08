@@ -41,7 +41,7 @@ Pages.abcLearn = {
     setTimeout(() => Speech.letterSound(letter), 250);
 
     el.querySelectorAll('.bl-half').forEach(btn => {
-      btn.addEventListener('click', () => Speech.letter(letter));
+      btn.addEventListener('click', () => Speech.letter(letter, btn.dataset.case === 'low'));
     });
     el.querySelectorAll('.word-card').forEach(card => {
       card.addEventListener('click', () => Speech.word(card.dataset.say));
