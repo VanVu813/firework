@@ -10,6 +10,9 @@ A multi-module kids web app (iPad-first). Currently includes **Fireworks**, **AB
 大图标启动台，一键进入各模块；已学字母进度显示在学字母卡片上。
 Big-icon launcher; learned-letters progress shown on the ABC card.
 
+- 🔠 字号：顶栏 **A** 按钮切换 小 / 中 / 大（默认中档，全局记忆，所有档位均不小于原始字号）
+- 🔠 Text size: tap **A** in the top bar to cycle Small / Medium / Large (default Medium, remembered globally)
+
 ## 🎆 放烟花 Fireworks
 
 - 点按天空发射烟花，7 种特效任选：🌸樱花雨 ✨金菊 🌈彩虹环 💥大丽花 ❤️爱心 🐟流星鱼 🎁惊喜盲盒
