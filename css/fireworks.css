@@ -12,7 +12,7 @@
   left: 50%;
   transform: translateX(-50%);
   color: rgba(255, 255, 255, 0.85);
-  font-size: 16px;
+  font-size: 1rem;
   padding: 8px 18px;
   background: rgba(20, 20, 50, 0.45);
   border-radius: 999px;
@@ -86,19 +86,19 @@
 }
 
 .fw-emoji {
-  font-size: 28px;
+  font-size: 1.75rem;
   line-height: 1;
 }
 
 .fw-name {
-  font-size: 12px;
+  font-size: 0.75rem;
   white-space: nowrap;
 }
 
 /* ---------- 小屏 ---------- */
 @media (max-width: 600px) {
   #fw-hint {
-    font-size: 13px;
+    font-size: 0.8125rem;
     padding: 6px 14px;
     top: 10px;
     left: 10px;
@@ -114,7 +114,7 @@
   #fw-auto {
     top: 8px;
     right: 8px;
-    font-size: 13px;
+    font-size: 0.8125rem;
     padding: 8px 11px;
   }
   #selector {
@@ -124,8 +124,8 @@
     border-radius: 18px;
   }
   .fw-item { padding: 6px 8px; border-radius: 13px; }
-  .fw-emoji { font-size: 24px; }
-  .fw-name { font-size: 11px; }
+  .fw-emoji { font-size: 1.5rem; }
+  .fw-name { font-size: 0.6875rem; }
 }
 
 @media (max-height: 500px) {
@@ -136,6 +136,6 @@
     gap: 6px;
   }
   .fw-item { padding: 4px 7px; flex-direction: row; gap: 4px; }
-  .fw-emoji { font-size: 20px; }
-  .fw-name { font-size: 11px; }
+  .fw-emoji { font-size: 1.25rem; }
+  .fw-name { font-size: 0.6875rem; }
 }

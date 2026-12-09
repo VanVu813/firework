@@ -22,7 +22,7 @@
 
 .abc-title {
   color: #ffd93d;
-  font-size: 20px;
+  font-size: 1.25rem;
   font-weight: 700;
 }
 
@@ -71,7 +71,7 @@
 }
 
 .wall-up {
-  font-size: 44px;
+  font-size: 2.75rem;
   font-weight: 800;
   line-height: 1;
   color: #ffd93d;
@@ -79,7 +79,7 @@
 }
 
 .wall-low {
-  font-size: 26px;
+  font-size: 1.625rem;
   color: #8fd3ff;
   font-family: var(--hand-font);
 }
@@ -88,7 +88,7 @@
   position: absolute;
   top: 6px;
   right: 10px;
-  font-size: 16px;
+  font-size: 1rem;
 }
 
 /* ---------- 学习页 ---------- */
@@ -135,7 +135,7 @@
 }
 
 .bl-up .bl-char {
-  font-size: clamp(72px, 18vh, 150px);
+  font-size: clamp(4.5rem, 18vh, 9.375rem);
   font-weight: 800;
   line-height: 1.05;
   color: #ffd93d;
@@ -143,7 +143,7 @@
 }
 
 .bl-low .bl-char {
-  font-size: clamp(72px, 18vh, 150px);
+  font-size: clamp(4.5rem, 18vh, 9.375rem);
   font-weight: 800;
   line-height: 1.05;
   color: #8fd3ff;
@@ -151,13 +151,13 @@
 }
 
 .bl-tag {
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: rgba(255, 255, 255, 0.6);
 }
 
 .learn-tip {
   color: rgba(255, 255, 255, 0.65);
-  font-size: 15px;
+  font-size: 0.9375rem;
 }
 
 .word-cards {
@@ -195,17 +195,17 @@
 }
 
 .word-emoji {
-  font-size: 52px;
+  font-size: 3.25rem;
   line-height: 1.1;
 }
 
 .word-en {
-  font-size: 18px;
+  font-size: 1.125rem;
   font-weight: 700;
 }
 
 .word-zh {
-  font-size: 14px;
+  font-size: 0.875rem;
   color: rgba(255, 255, 255, 0.65);
 }
 
@@ -231,7 +231,7 @@
   border: none;
   background: rgba(255, 255, 255, 0.08);
   color: #fff;
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 700;
   padding: 9px 16px;
   cursor: pointer;
@@ -317,7 +317,7 @@
 }
 
 .done-text {
-  font-size: 30px;
+  font-size: 1.875rem;
   font-weight: 800;
   color: #ffd93d;
 }
@@ -333,12 +333,12 @@
   align-items: center;
   gap: 8px;
   color: rgba(255, 255, 255, 0.8);
-  font-size: 15px;
+  font-size: 0.9375rem;
   flex-wrap: wrap;
 }
 
 .quiz-range select {
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 700;
   color: #fff;
   background: rgba(255, 255, 255, 0.12);
@@ -371,7 +371,7 @@
 
 #quiz-count {
   color: rgba(255, 255, 255, 0.75);
-  font-size: 16px;
+  font-size: 1rem;
 }
 
 .tool-btn:disabled {
@@ -402,11 +402,11 @@
   width: 100%;
   max-width: 640px;
   color: rgba(255, 255, 255, 0.8);
-  font-size: 17px;
+  font-size: 1.0625rem;
 }
 
 .quiz-stars {
-  font-size: 20px;
+  font-size: 1.25rem;
 }
 
 .quiz-prompt {
@@ -417,7 +417,7 @@
   border-radius: 22px;
   background: rgba(255, 255, 255, 0.08);
   color: #fff;
-  font-size: clamp(20px, 3.4vh, 30px);
+  font-size: clamp(1.25rem, 3.4vh, 1.875rem);
   font-weight: 700;
   padding: 18px 30px;
   cursor: pointer;
@@ -432,7 +432,7 @@
 }
 
 .quiz-speak-icon {
-  font-size: 30px;
+  font-size: 1.875rem;
 }
 
 .quiz-options {
@@ -459,7 +459,7 @@
 }
 
 .quiz-opt-char {
-  font-size: clamp(56px, 12vh, 96px);
+  font-size: clamp(3.5rem, 12vh, 6rem);
   font-weight: 800;
   line-height: 1;
   font-family: var(--hand-font);
@@ -495,7 +495,7 @@
 
 .quiz-feedback {
   min-height: 34px;
-  font-size: 22px;
+  font-size: 1.375rem;
   font-weight: 700;
 }
 
@@ -523,18 +523,18 @@
 }
 
 .result-stars {
-  font-size: 44px;
+  font-size: 2.75rem;
   letter-spacing: 4px;
 }
 
 .result-title {
-  font-size: 30px;
+  font-size: 1.875rem;
   font-weight: 800;
   color: #ffd93d;
 }
 
 .result-msg {
-  font-size: 20px;
+  font-size: 1.25rem;
   color: rgba(255, 255, 255, 0.85);
 }
 
@@ -542,20 +542,20 @@
 /* ---------- 小屏 ---------- */
 @media (max-width: 600px) {
   .abc-page { padding: 10px 12px 12px; gap: 10px; }
-  .abc-title { font-size: 16px; }
+  .abc-title { font-size: 1rem; }
   .letter-wall { grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 8px; }
-  .wall-up { font-size: 32px; }
-  .wall-low { font-size: 19px; }
-  .wall-star { font-size: 13px; }
+  .wall-up { font-size: 2rem; }
+  .wall-low { font-size: 1.1875rem; }
+  .wall-star { font-size: 0.8125rem; }
   .big-letter { gap: 10px; }
   .bl-half { padding: 8px 16px; border-radius: 18px; }
   .word-card { width: 118px; padding: 10px 8px; }
-  .word-emoji { font-size: 40px; }
-  .word-en { font-size: 15px; }
+  .word-emoji { font-size: 2.5rem; }
+  .word-en { font-size: 0.9375rem; }
 }
 
 @media (max-height: 500px) {
-  .bl-up .bl-char, .bl-low .bl-char { font-size: clamp(48px, 24vh, 90px); }
-  .word-emoji { font-size: 36px; }
+  .bl-up .bl-char, .bl-low .bl-char { font-size: clamp(3rem, 24vh, 5.625rem); }
+  .word-emoji { font-size: 2.25rem; }
   .word-card { width: 110px; padding: 8px; }
 }

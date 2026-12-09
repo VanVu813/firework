@@ -22,7 +22,7 @@
 
 .doodle-title {
   color: #ffd93d;
-  font-size: 20px;
+  font-size: 1.25rem;
   font-weight: 700;
 }
 
@@ -76,11 +76,11 @@
 
 .doodle-size {
   min-width: 46px;
-  font-size: 18px;
+  font-size: 1.125rem;
 }
 
 .doodle-stamp {
-  font-size: 22px;
+  font-size: 1.375rem;
   line-height: 1;
   padding: 6px 8px;
 }
@@ -116,7 +116,7 @@
 
 .doodle-confirm .confirm-text {
   color: #fff;
-  font-size: 20px;
+  font-size: 1.25rem;
   font-weight: 700;
 }
 
@@ -164,7 +164,7 @@
 
 .doodle-empty .empty-text {
   color: rgba(255, 255, 255, 0.75);
-  font-size: 20px;
+  font-size: 1.25rem;
   text-align: center;
 }
 
@@ -204,7 +204,7 @@
   background: rgba(255, 217, 61, 0.95);
   color: #4a2c00;
   font-weight: 700;
-  font-size: 18px;
+  font-size: 1.125rem;
   padding: 10px 22px;
   border-radius: 999px;
   z-index: 60;
