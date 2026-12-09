@@ -7,8 +7,10 @@ function mergeI18n(dict) {
 }
 
 /* ---------- 全局状态 ---------- */
+const FS_TIERS = ['small', 'medium', 'large'];
 const App = {
   lang: localStorage.getItem('kl-lang') || 'zh',
+  fs: document.documentElement.getAttribute('data-fs') || 'medium',
   t(key) {
     return (I18N[this.lang] && I18N[this.lang][key]) ||
            I18N.en[key] || key;
@@ -19,6 +21,15 @@ const App = {
     document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en';
     applyShellLang();
     Router.render();
+  },
+  setFontSize(tier) {
+    this.fs = tier;
+    document.documentElement.setAttribute('data-fs', tier);
+    try { localStorage.setItem('kl-fs', tier); } catch (e) {}
+    showFsHint();
+  },
+  cycleFontSize() {
+    this.setFontSize(FS_TIERS[(FS_TIERS.indexOf(this.fs) + 1) % FS_TIERS.length]);
   },
 };
 
@@ -121,6 +132,18 @@ const Router = {
 };
 
 /* ---------- 外壳顶栏 ---------- */
+let fsHintTimer = null;
+function showFsHint() {
+  const el = document.getElementById('fs-hint');
+  const name = App.t('fs' + App.fs.charAt(0).toUpperCase() + App.fs.slice(1));
+  el.textContent = App.lang === 'zh'
+    ? `${App.t('fsLabel')}：${name}`
+    : `${App.t('fsLabel')}: ${name}`;
+  el.classList.add('show');
+  clearTimeout(fsHintTimer);
+  fsHintTimer = setTimeout(() => el.classList.remove('show'), 1200);
+}
+
 function applyShellLang() {
   document.getElementById('btn-sound').textContent =
     AudioEngine.enabled ? '🔊' : '🔇';
@@ -144,9 +167,10 @@ function initShell() {
   document.getElementById('btn-lang').addEventListener('click', () => {
     App.setLang(App.lang === 'zh' ? 'en' : 'zh');
   });
+  document.getElementById('btn-fs').addEventListener('click', () => App.cycleFontSize());
 }
 
 mergeI18n({
-  zh: { appName: '儿童乐园', back: '返回', home: '首页' },
-  en: { appName: 'Kids Land', back: 'Back', home: 'Home' },
+  zh: { appName: '儿童乐园', back: '返回', home: '首页', fsLabel: '字号', fsSmall: '小', fsMedium: '中', fsLarge: '大' },
+  en: { appName: 'Kids Land', back: 'Back', home: 'Home', fsLabel: 'Font', fsSmall: 'Small', fsMedium: 'Medium', fsLarge: 'Large' },
 });

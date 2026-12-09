@@ -4,6 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
   <title>儿童乐园 Kids Land</title>
+  <script>
+  (function () {
+    var tier = 'medium';
+    try {
+      var v = localStorage.getItem('kl-fs');
+      if (v === 'small' || v === 'large') tier = v;
+    } catch (e) {}
+    document.documentElement.setAttribute('data-fs', tier);
+  })();
+  </script>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎆</text></svg>">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/fireworks.css">
@@ -19,7 +29,9 @@
     <div class="bar-spacer"></div>
     <button id="btn-sound" class="tool-btn" title="Sound 声音">🔊</button>
     <button id="btn-lang" class="tool-btn" title="Language 语言">EN</button>
+    <button id="btn-fs" class="tool-btn" title="字号 Font size">A</button>
   </header>
+  <div id="fs-hint" aria-live="polite"></div>
 
   <!-- 页面容器：各模块渲染到这里 -->
   <main id="page"></main>

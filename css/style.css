@@ -108,6 +108,28 @@ body {
   padding: 11px 18px;
 }
 
+/* 字号切换提示胶囊 */
+#fs-hint {
+  position: fixed;
+  top: 64px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-8px);
+  background: rgba(255, 217, 61, 0.95);
+  color: #4a2c00;
+  font-size: 1.125rem;
+  font-weight: 700;
+  padding: 8px 20px;
+  border-radius: 999px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s, transform 0.25s;
+  z-index: 50;
+}
+#fs-hint.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
 /* ---------- 页面容器 ---------- */
 #page {
   flex: 1;
